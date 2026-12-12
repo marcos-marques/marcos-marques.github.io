@@ -4,7 +4,7 @@ export const profile = {
   firstName: "Marcos",
   lastName: "Marques",
   role: "Engenheiro de Software Sênior",
-  avatar: { src: "/images/avatar.svg", alt: "Avatar de Marcos Marques" },
+  avatar: { src: "/images/profile.webp", alt: "Foto de Marcos Marques" },
   bio:
     "Apaixonado por sistemas distribuídos, DX e código limpo. Construo produtos " +
     "que escalam — do backend ao browser.",
