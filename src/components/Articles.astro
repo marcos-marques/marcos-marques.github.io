@@ -1,6 +1,6 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
-import { articles } from "../data/articles";
+import { articles, articlesProfile } from "../data/articles";
 import { formatDate } from "../lib/format";
 ---
 
@@ -26,4 +26,13 @@ import { formatDate } from "../lib/format";
       ))}
     </ul>
   )}
+  <p class="mt-6">
+    <a
+      href={articlesProfile.href}
+      class="text-sm font-semibold uppercase tracking-wider text-ink underline-offset-4 hover:underline"
+      rel="noopener noreferrer"
+    >
+      {articlesProfile.label} <span aria-hidden="true">→</span>
+    </a>
+  </p>
 </section>
