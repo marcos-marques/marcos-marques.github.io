@@ -1,0 +1,9 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { profile } from "../data/profile";
+---
+
+<section id="profile" aria-labelledby="profile-title">
+  <SectionHeading id="profile-title">Perfil</SectionHeading>
+  <p class="text-body leading-relaxed text-justify">{profile.bio}</p>
+</section>

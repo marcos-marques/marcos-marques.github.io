@@ -1,0 +1,23 @@
+---
+import { profile } from "../data/profile";
+---
+
+<header id="hero">
+  <div class="relative bg-sidebar flex justify-center px-8 pt-12 pb-10 md:pt-16 md:pb-20">
+    <img
+      src={profile.avatar.src}
+      alt={profile.avatar.alt}
+      width="260"
+      height="260"
+      class="w-44 h-44 md:w-64 md:h-64 rounded-full object-cover"
+    />
+    <span class="hidden md:block absolute right-0 top-28 w-6 h-36 bg-[#4a4a4d]" aria-hidden="true"></span>
+  </div>
+  <div class="bg-white px-6 pt-10 pb-4 text-center md:text-left md:px-16 md:pt-28">
+    <h1 class="uppercase leading-[0.95] tracking-tight">
+      <span class="block text-5xl md:text-7xl font-light text-soft">{profile.firstName}</span>
+      <span class="block text-5xl md:text-7xl font-extrabold text-ink">{profile.lastName}</span>
+    </h1>
+    <p class="mt-5 text-sm font-semibold uppercase tracking-[0.3em] text-muted">{profile.role}</p>
+  </div>
+</header>

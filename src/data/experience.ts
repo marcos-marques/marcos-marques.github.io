@@ -3,8 +3,12 @@
 export interface Job {
   title: string;
   company: string;
+  /** Formato AAAA-MM */
   start: string;
+  /** Formato AAAA-MM; null = cargo atual */
   end: string | null;
+  /** Resumo opcional das atividades */
+  description?: string;
 }
 
 export const experience: Job[] = [
