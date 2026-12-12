@@ -1,0 +1,21 @@
+---
+interface Props {
+  id: string;
+  variant?: "main" | "side";
+}
+const { id, variant = "main" } = Astro.props;
+---
+
+<div class="flex items-center gap-6 mb-8">
+  <h2
+    id={id}
+    class:list={[
+      "relative pb-3 uppercase text-ink shrink-0",
+      variant === "main" ? "text-xl font-semibold tracking-[0.25em]" : "text-lg font-bold",
+      "after:absolute after:left-0 after:bottom-0 after:h-1 after:w-14 after:bg-ink",
+    ]}
+  >
+    <slot />
+  </h2>
+  <span class="h-0.5 flex-1 bg-line -mt-3" aria-hidden="true"></span>
+</div>

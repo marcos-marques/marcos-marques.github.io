@@ -1,6 +1,46 @@
 @import "tailwindcss";
+@import "@fontsource-variable/raleway/wght.css";
+@import "@fontsource-variable/raleway/wght-italic.css";
 
 @theme {
-  --color-primary: oklch(50% 0.2 250);
-  --font-sans: "Inter", system-ui, sans-serif;
+  /* Paleta do layout de currículo (tons de cinza) */
+  --color-ink: #333336;      /* títulos, ícones, marcadores */
+  --color-body: #4f4f53;     /* texto corrido */
+  --color-muted: #66666b;    /* datas, subtítulos */
+  --color-soft: #8a8a8f;     /* primeiro nome (texto grande) */
+  --color-line: #c6c6ca;     /* linhas finas */
+  --color-sidebar: #ededef;  /* fundo da coluna esquerda */
+  --color-primary: #333336;
+  --font-sans: "Raleway Variable", system-ui, sans-serif;
+}
+
+/*
+ * Grade do currículo.
+ * Mobile: uma coluna (cabeçalho, conteúdo, contato/artigos, rodapé).
+ * md+: coluna esquerda cinza (foto + aside) e coluna direita (nome + main + footer).
+ */
+.resume {
+  display: flex;
+  flex-direction: column;
+}
+.resume > aside  { order: 3; }
+.resume > footer { order: 4; }
+
+@media (min-width: 48rem) {
+  body {
+    background: linear-gradient(to right, var(--color-sidebar) 50%, #fff 50%);
+  }
+  .resume {
+    display: grid;
+    grid-template-columns: minmax(18rem, 36%) 1fr;
+    grid-template-rows: auto 1fr auto;
+  }
+  .resume > header {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  .resume > aside  { grid-column: 1; grid-row: 2 / 4; }
+  .resume > main   { grid-column: 2; grid-row: 2; }
+  .resume > footer { grid-column: 2; grid-row: 3; }
 }

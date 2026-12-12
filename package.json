@@ -15,6 +15,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/raleway": "5.3.1",
     "@tailwindcss/vite": "4.3.3",
     "astro": "7.4.2",
     "tailwindcss": "4.3.3"

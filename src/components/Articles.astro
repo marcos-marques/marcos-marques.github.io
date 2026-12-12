@@ -1,0 +1,29 @@
+---
+import SectionHeading from "./SectionHeading.astro";
+import { articles } from "../data/articles";
+import { formatDate } from "../lib/format";
+---
+
+<section id="articles" aria-labelledby="articles-title">
+  <SectionHeading id="articles-title" variant="side">Artigos</SectionHeading>
+  {articles.length === 0 ? (
+    <p class="text-body">Em breve.</p>
+  ) : (
+    <ul class="space-y-5">
+      {articles.map((article) => (
+        <li>
+          <a
+            href={article.url}
+            class="font-semibold text-ink leading-snug underline-offset-4 hover:underline"
+            rel="noopener noreferrer"
+          >
+            {article.title}
+          </a>
+          <p class="mt-0.5 text-sm text-muted">
+            <time datetime={article.date}>{formatDate(article.date)}</time> · {article.source}
+          </p>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>
