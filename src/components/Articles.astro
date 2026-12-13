@@ -1,7 +1,10 @@
 ---
 import SectionHeading from "./SectionHeading.astro";
-import { articles, articlesProfile } from "../data/articles";
+import { articles as fallbackArticles, articlesFeedUrl, articlesProfile } from "../data/articles";
 import { formatDate } from "../lib/format";
+import { loadArticles } from "../lib/medium";
+
+const articles = await loadArticles(articlesFeedUrl, fallbackArticles);
 ---
 
 <section id="articles" aria-labelledby="articles-title">
