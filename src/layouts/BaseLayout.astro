@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { profile } from "../data/profile";
 
 interface Props {
   title?: string;
@@ -7,7 +8,7 @@ interface Props {
 }
 
 const {
-  title = "Marcos Marques — Engenheiro de Software",
+  title = `${profile.firstName} ${profile.lastName} — ${profile.role}`,
   description = "Currículo e artigos de Marcos Marques.",
 } = Astro.props;
 

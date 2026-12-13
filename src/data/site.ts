@@ -1,4 +1,3 @@
-// TODO: substituir por dados reais
 export const footer = {
   owner: "Marcos Marques",
   builtWithLabel: "Construído com",
