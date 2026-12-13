@@ -13,7 +13,18 @@ export const articlesProfile = {
   href: "https://medium.com/@marcosrlmarques",
 };
 
-/** Mantenha em ordem decrescente de data (o teste unitário verifica). */
+/**
+ * Feed RSS lido no build. O site é reconstruído todo dia (GitHub Actions),
+ * então artigos novos entram sozinhos.
+ */
+export const articlesFeedUrl = "https://medium.com/feed/@marcosrlmarques";
+
+/**
+ * Lista de reserva: usada se o feed falhar e para manter artigos antigos que
+ * saírem do feed (o Medium só publica os mais recentes). Não é preciso
+ * acrescentar artigos novos aqui.
+ * Mantenha em ordem decrescente de data (o teste unitário verifica).
+ */
 export const articles: Article[] = [
   {
     title: "Agentes de IA nas empresas: quando fazem sentido?",
