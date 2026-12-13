@@ -13,13 +13,13 @@ import Footer from "../components/Footer.astro";
 <BaseLayout>
   <div class="resume max-w-[75rem] mx-auto min-h-screen">
     <Header />
-    <main id="main" class="bg-white px-6 md:px-16 py-10 md:pt-6 space-y-16">
+    <main id="main" class="bg-white px-6 md:px-16 py-10 md:pt-6 space-y-16 print:space-y-8">
       <Profile />
       <Experience />
       <Education />
       <Projects />
     </main>
-    <aside aria-label="Contato e artigos" class="bg-sidebar px-6 md:px-12 py-12 md:pt-6 space-y-14">
+    <aside aria-label="Contato e artigos" class="bg-sidebar px-6 md:px-12 py-12 md:pt-6 space-y-14 print:space-y-8">
       <Contact />
       <Articles />
     </aside>

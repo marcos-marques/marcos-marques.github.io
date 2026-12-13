@@ -65,4 +65,11 @@ const itemText = "text-body underline-offset-4 hover:underline break-all text-le
     btn.replaceWith(link);
     link.focus();
   }, { once: true });
+
+  // No PDF (impressão), o botão não serve: mostra o e-mail já revelado.
+  window.addEventListener("beforeprint", () => {
+    if (!btn.isConnected) return;
+    btn.click();
+    (document.activeElement as HTMLElement | null)?.blur();
+  });
 </script>

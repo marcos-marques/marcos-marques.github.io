@@ -15,6 +15,16 @@
 }
 
 /*
+ * md também vale na impressão: a folha A4 (~700px úteis) é mais estreita que 48rem,
+ * mas o PDF deve manter o layout de duas colunas.
+ */
+@custom-variant md {
+  @media (width >= 48rem), print {
+    @slot;
+  }
+}
+
+/*
  * Grade do currículo.
  * Mobile: uma coluna (cabeçalho, conteúdo, contato/artigos, rodapé).
  * md+: coluna esquerda cinza (foto + aside) e coluna direita (nome + main + footer).
@@ -26,7 +36,7 @@
 .resume > aside  { order: 3; }
 .resume > footer { order: 4; }
 
-@media (min-width: 48rem) {
+@media (min-width: 48rem), print {
   body {
     background: linear-gradient(to right, var(--color-sidebar) 50%, #fff 50%);
   }
@@ -43,4 +53,40 @@
   .resume > aside  { grid-column: 1; grid-row: 2 / 4; }
   .resume > main   { grid-column: 2; grid-row: 2; }
   .resume > footer { grid-column: 2; grid-row: 3; }
+}
+
+/*
+ * Versão para PDF ("Baixar PDF" chama window.print()).
+ * A4, duas colunas, cores do layout preservadas, sem controles de interface.
+ */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm 0;
+  }
+  html {
+    font-size: 10.5px; /* escala tudo (rem) para caber na folha */
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  body {
+    background: linear-gradient(to right, var(--color-sidebar) 36%, #fff 36%);
+  }
+  .resume {
+    max-width: none;
+    min-height: 0;
+    grid-template-columns: 36% 1fr;
+  }
+  .profile-actions,
+  .resume > footer,
+  a[href="#main"] {
+    display: none !important;
+  }
+  .resume > aside { grid-row: 2 / 3; }
+  .resume li {
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: none;
+  }
 }

@@ -1,0 +1,69 @@
+---
+import { profile } from "../data/profile";
+
+const shareUrl = new URL("/", Astro.site).href;
+const shareTitle = `${profile.firstName} ${profile.lastName} — ${profile.role}`;
+
+const btn =
+  "inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-xs font-semibold " +
+  "uppercase tracking-wider text-muted transition-colors hover:border-ink hover:text-ink cursor-pointer " +
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+---
+
+<div class="profile-actions mt-6 flex flex-wrap items-center justify-center gap-3 md:justify-start">
+  <button id="print-profile" type="button" class={btn}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+      <path d="M12 15V3M7 10l5 5 5-5M5 21h14"/>
+    </svg>
+    Baixar PDF
+  </button>
+  <button id="share-profile" type="button" class={btn} data-url={shareUrl} data-title={shareTitle}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14" aria-hidden="true">
+      <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+      <path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>
+    </svg>
+    Compartilhar
+  </button>
+  <p id="share-status" role="status" aria-live="polite" class="text-xs font-semibold text-ink min-h-[1em]"></p>
+</div>
+
+<script>
+  const printBtn = document.getElementById("print-profile") as HTMLButtonElement;
+  const shareBtn = document.getElementById("share-profile") as HTMLButtonElement;
+  const status = document.getElementById("share-status") as HTMLParagraphElement;
+  let timer: number | undefined;
+
+  function announce(message: string) {
+    status.textContent = message;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => (status.textContent = ""), 3000);
+  }
+
+  // "Baixar PDF": abre o diálogo de impressão; o CSS @media print monta a versão A4.
+  printBtn.addEventListener("click", () => window.print());
+
+  shareBtn.addEventListener("click", async () => {
+    const url = shareBtn.dataset.url ?? location.href;
+    const title = shareBtn.dataset.title ?? document.title;
+
+    if (typeof navigator.share === "function") {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (err) {
+        // Visitante cancelou o menu de compartilhamento: não faz nada.
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        // Outro erro: cai para copiar o link.
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      announce("Link copiado");
+    } catch {
+      announce(`Copie o link: ${url}`);
+    }
+  });
+</script>
