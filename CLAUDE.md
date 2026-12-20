@@ -14,7 +14,7 @@ pnpm test:e2e   # testes E2E + axe (playwright, requer build prévio)
 ## Regras
 
 - **Conteúdo em `src/data/`**: dados pessoais e profissionais (cargos, projetos, skills, links) nunca ficam nos componentes. Textos de interface (rótulos, conectivos, "Voltar ao topo") podem ficar nos componentes.
-- **Dados reais vs. exemplo**: perfil, contato, experiência, educação e artigos usam dados reais (fonte: currículo do LinkedIn). `src/data/projects.ts` ainda é fictício: URLs só em `example.com` e o arquivo começa com `// TODO: substituir por dados reais`. Não publique telefone nem endereço.
+- **Dados reais**: perfil, contato, experiência, educação, artigos e projetos usam dados reais (fonte: currículo do LinkedIn e repositórios do GitHub). Não publique telefone nem endereço.
 - **axe sem exceções**: não use `disableRules` nem `skip`.
 
 ## Git
